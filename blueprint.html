@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JMJ BuildConnect — Blueprint Designer (2D & Realistic 3D)</title>
+  <link rel="stylesheet" href="blueprint.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="badge">JMJ</span>
+      <div>
+        <strong>Blueprint Designer</strong>
+        <span class="sub">Module 3 • Architectural 2D Plan, MEP/Features & Realistic 3D Preview</span>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Designer View Mode">
+      <button type="button" id="tab2D" class="mode-btn active">2D Floor Plan</button>
+      <button type="button" id="tab3D" class="mode-btn">3D Preview</button>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="exportPngBtn" class="btn btn-amber">Export PNG</button>
+      <button type="button" id="exportJsonBtn" class="btn btn-outline">Export JSON</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="panel">
+        <label for="blueprintTitle">Blueprint Title</label>
+        <input type="text" id="blueprintTitle" value="Modern Residence — 3BHK + Deck & Spa" />
+      </div>
+
+      <div class="panel">
+        <h3>Layout Sizes & Wall Height</h3>
+        <label for="layoutPresetSelect">Pre-Built Layout Size</label>
+        <select id="layoutPresetSelect">
+          <option value="ref_48x26" selected>48×26 ft Residence + Deck & Spa (Reference)</option>
+          <option value="compact_20x30">20×30 ft Compact 1BHK Plan</option>
+          <option value="standard_30x40">30×40 ft Standard 2BHK + Study</option>
+          <option value="villa_40x60">40×60 ft Grand Villa + Patio</option>
+          <option value="custom">Custom Dimensions</option>
+        </select>
+
+        <div class="three-col mt-8">
+          <div>
+            <label for="plotWidth">Plot W (ft)</label>
+            <input type="number" id="plotWidth" min="16" max="120" step="1" value="48" />
+          </div>
+          <div>
+            <label for="plotLength">Plot L (ft)</label>
+            <input type="number" id="plotLength" min="16" max="120" step="1" value="26" />
+          </div>
+          <div>
+            <label for="wallHeightInput">Wall Ht (ft)</label>
+            <input type="number" id="wallHeightInput" min="7" max="18" step="0.5" value="10" />
+          </div>
+        </div>
+
+        <label class="checkbox-row mt-8">
+          <input type="checkbox" id="showWallDimsToggle" checked />
+          <span>Show Wall Lengths & Heights</span>
+        </label>
+
+        <button type="button" id="applySizeBtn" class="btn btn-dark btn-full mt-8">
+          Apply Layout Size
+        </button>
+      </div>
+
+      <div class="panel" id="tools2DPanel">
+        <h3>Click & Drag Tools</h3>
+        <div class="tool-grid">
+          <button type="button" class="tool-btn active" data-tool="select">Select / Multi</button>
+          <button type="button" class="tool-btn" data-tool="wall">Wall (Drag)</button>
+          <button type="button" class="tool-btn" data-tool="niche">Wall Niche (Dashed)</button>
+          <button type="button" class="tool-btn" data-tool="door">Door (Drag)</button>
+          <button type="button" class="tool-btn" data-tool="window">Window (Drag)</button>
+          <button type="button" class="tool-btn" data-tool="column">Column (Drag)</button>
+          <button type="button" class="tool-btn" data-tool="room">Room (Drag)</button>
+          <button type="button" class="tool-btn" data-tool="furniture">Furniture / Item</button>
+          <button type="button" class="tool-btn" data-tool="electrical">Electrical Pt</button>
+          <button type="button" class="tool-btn" data-tool="textbox">Text Box</button>
+          <button type="button" class="tool-btn" data-tool="arrow">Arrow (Drag)</button>
+          <button type="button" class="tool-btn danger" data-tool="erase">Erase</button>
+        </div>
+
+        <div class="mt-10 hidden" id="subTypeBox">
+          <label for="itemSubType" id="subTypeLabel">Item Type</label>
+          <select id="itemSubType"></select>
+        </div>
+
+        <div class="snap-indicator mt-8" id="snapIndicator">
+          Mode: <strong>Free Drag</strong> (Hold <kbd>Shift</kbd> for 2ft grid snap)
+        </div>
+
+        <div class="two-col mt-10">
+          <button type="button" id="undoBtn" class="btn btn-outline btn-sm">Undo</button>
+          <button type="button" id="resetPresetBtn" class="btn btn-outline btn-sm">Reset Design</button>
+        </div>
+      </div>
+
+      <div class="panel" id="customize3DPanel">
+        <h3>3D Finishes & Camera</h3>
+
+        <label for="wallColorSelect">Wall Plaster / Paint</label>
+        <select id="wallColorSelect">
+          <option value="#d4d4d8" selected>Architectural Concrete (#D4D4D8)</option>
+          <option value="#f8fafc">Warm Alabaster (#F8FAFC)</option>
+          <option value="#fef3c7">Soft Sand (#FEF3C7)</option>
+          <option value="#e2e8f0">Mist Grey (#E2E8F0)</option>
+        </select>
+
+        <label for="floorTileSelect" class="mt-10">Interior Flooring</label>
+        <select id="floorTileSelect">
+          <option value="oak" selected>Natural Oak Plank (Reference)</option>
+          <option value="marble">Polished Stone Tile</option>
+          <option value="vitrified">Matte Vitrified Tile</option>
+        </select>
+
+        <label class="checkbox-row mt-10">
+          <input type="checkbox" id="showElectricalToggle" checked />
+          <span>Show Electrical & Sockets</span>
+        </label>
+
+        <div class="mt-10">
+          <label>3D Camera Mode</label>
+          <div class="two-col mt-6">
+            <button type="button" id="orbitModeBtn" class="btn btn-dark btn-sm">Cutaway Orbit</button>
+            <button type="button" id="walkModeBtn" class="btn btn-outline btn-sm">Walkthrough</button>
+          </div>
+          <p class="hint mt-6" id="walkHint">
+            Drag to rotate • Scroll to zoom • Right-drag to pan.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Main Viewport + Bottom 2D Zoom Bar -->
+    <main class="viewport">
+      <div id="view2D" class="canvas-wrapper">
+        <div class="canvas-scroll-area" id="canvasScrollArea">
+          <canvas id="floorCanvas" width="1080" height="660"></canvas>
+        </div>
+
+        <div class="zoom-bar" role="toolbar" aria-label="2D Floor Plan Zoom Controls">
+          <span class="zoom-label">2D Zoom</span>
+          <button type="button" id="zoomOutBtn" class="btn btn-sm" title="Zoom Out">−</button>
+          <input type="range" id="zoomSlider" min="50" max="250" step="10" value="100" aria-label="Zoom Percentage" />
+          <button type="button" id="zoomInBtn" class="btn btn-sm" title="Zoom In">+</button>
+          <span id="zoomReadout" class="zoom-readout">100%</span>
+          <button type="button" id="zoomResetBtn" class="btn btn-sm btn-outline">Reset</button>
+        </div>
+      </div>
+
+      <div id="view3D" class="canvas-wrapper hidden">
+        <div id="threeContainer"></div>
+        <div class="overlay-badge">
+          3D Architectural Preview — Drag to orbit, Scroll to zoom (W/A/S/D or Arrows in Walkthrough)
+        </div>
+      </div>
+    </main>
+
+    <!-- Permanent Right Sidebar: Selected Item(s) Properties -->
+    <aside class="right-panel" aria-label="Selected Item Properties">
+      <div class="panel">
+        <h3>Item Inspector & Dimensions</h3>
+        <p class="hint" id="inspectorEmptyMsg">
+          Click any item to adjust its length, width, height, or name. Drag a box in Select mode or hold <kbd>Ctrl</kbd> to select multiple items.
+        </p>
+
+        <div id="multiSelectBox" class="hidden">
+          <div class="badge-type" id="multiCountBadge">2 ITEMS SELECTED</div>
+          <p class="hint mt-8">
+            Drag any selected item to move the group together, rotate all, or press <kbd>Delete</kbd> to remove them.
+          </p>
+          <div class="two-col mt-10">
+            <button type="button" id="multiRotateCcwBtn" class="btn btn-outline btn-sm">↺ -90°</button>
+            <button type="button" id="multiRotateCwBtn" class="btn btn-amber btn-sm">↻ +90° (<kbd>R</kbd>)</button>
+          </div>
+          <button type="button" id="multiDeleteBtn" class="btn btn-danger-fill btn-full mt-8">
+            Delete Selected (<kbd>Del</kbd>)
+          </button>
+        </div>
+
+        <div id="inspectorForm" class="hidden">
+          <div class="badge-type" id="propItemCategory">WALL</div>
+
+          <div class="mt-8" id="propNameGroup">
+            <label for="propNameInput" id="propNameLabel">Name / Label</label>
+            <input type="text" id="propNameInput" placeholder="Enter name or note" />
+          </div>
+
+          <div class="mt-8 hidden" id="propArrowStyleGroup">
+            <label for="propArrowStyleSelect">Arrow Style</label>
+            <select id="propArrowStyleSelect">
+              <option value="single">Single Arrow (→)</option>
+              <option value="double">Double-Headed Arrow (↔)</option>
+              <option value="callout">Callout Leader Arrow</option>
+            </select>
+          </div>
+
+          <div class="two-col mt-8" id="propSizeGroup">
+            <div>
+              <label for="propLengthInput">Length / W (ft)</label>
+              <input type="number" id="propLengthInput" min="0.2" max="120" step="0.1" />
+            </div>
+            <div>
+              <label for="propWidthInput">Width / D (ft)</label>
+              <input type="number" id="propWidthInput" min="0.2" max="120" step="0.1" />
+            </div>
+          </div>
+
+          <div class="two-col mt-8" id="propHeightRotGroup">
+            <div id="propHeightBox">
+              <label for="propHeightInput">Wall Height (ft)</label>
+              <input type="number" id="propHeightInput" min="3" max="24" step="0.5" />
+            </div>
+            <div id="propRotBox">
+              <label for="propRotationInput">Rotation (°)</label>
+              <input type="number" id="propRotationInput" min="0" max="359" step="15" />
+            </div>
+          </div>
+
+          <div class="two-col mt-8">
+            <div>
+              <label for="propXInput">Pos X (ft)</label>
+              <input type="number" id="propXInput" min="0" max="120" step="0.1" />
+            </div>
+            <div>
+              <label for="propYInput">Pos Y (ft)</label>
+              <input type="number" id="propYInput" min="0" max="120" step="0.1" />
+            </div>
+          </div>
+
+          <div class="two-col mt-10" id="propRotateBtns">
+            <button type="button" id="rotateCcwBtn" class="btn btn-outline btn-sm">↺ -90°</button>
+            <button type="button" id="rotateCwBtn" class="btn btn-amber btn-sm">↻ +90° (<kbd>R</kbd>)</button>
+          </div>
+
+          <button type="button" id="deleteSelectedBtn" class="btn btn-danger-fill btn-full mt-8">
+            Delete Selected (<kbd>Del</kbd>)
+          </button>
+        </div>
+      </div>
+
+      <div class="panel status-panel">
+        <h3>Plan Summary</h3>
+        <div id="wallScheduleInfo">Total Wall Run: 0 ft • Wall Ht: 10 ft</div>
+        <div id="countsInfo" class="mt-6">Walls: 0 • Rooms: 0 • Items: 0</div>
+        <div class="hint mt-8">
+          <strong>Tips:</strong><br />
+          • Drag box in Select mode for multi-select<br />
+          • <kbd>Delete</kbd> / <kbd>Backspace</kbd> deletes selection<br />
+          • <kbd>R</kbd> rotates • Hold <kbd>Shift</kbd> to snap 2 ft
+        </div>
+        <div id="exportStatus" class="export-msg hidden mt-8"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="blueprint.js"></script>
+</body>
+</html>
