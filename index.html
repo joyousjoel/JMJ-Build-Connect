@@ -1,275 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JMJ BuildConnect — Blueprint Designer (2D & Realistic 3D)</title>
-  <link rel="stylesheet" href="blueprint.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-      }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMJ Electricals and Constructions</title>
+  <meta name="description" content="Integrated civil construction and electrical contracting.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Desktop: nav links in the middle */
+    @media (min-width: 1241px) {
+      .nav-menu { flex: 1; }
+      .nav-links { margin-inline: auto; }
     }
-  </script>
+  </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="brand">
-      <span class="badge">JMJ</span>
-      <div>
-        <strong>Blueprint Designer</strong>
-        <span class="sub">Module 3 • Architectural 2D Plan, MEP/Features & Realistic 3D Preview</span>
+
+  <!-- A. Navigation -->
+  <header class="site-header" id="top">
+    <nav class="container nav" aria-label="Main">
+      <a href="#top" class="brand">
+        <!-- LOGO: place <img src="logo.png" alt=""> inside this box -->
+        <span class="logo-slot"></span>
+        <span class="brand-name">JMJ <small>Electricals and Constructions</small></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#benefits">Why JMJ</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="build.html" class="btn btn-accent">Build Project</a>
+        </div>
       </div>
-    </div>
-
-    <div class="mode-switch" role="tablist" aria-label="Designer View Mode">
-      <button type="button" id="tab2D" class="mode-btn active">2D Floor Plan</button>
-      <button type="button" id="tab3D" class="mode-btn">3D Preview</button>
-    </div>
-
-    <div class="top-actions">
-      <button type="button" id="exportPngBtn" class="btn btn-amber">Export PNG</button>
-      <button type="button" id="exportJsonBtn" class="btn btn-outline">Export JSON</button>
-    </div>
+    </nav>
   </header>
 
-  <div class="workspace">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-      <div class="panel">
-        <label for="blueprintTitle">Blueprint Title</label>
-        <input type="text" id="blueprintTitle" value="Modern Residence — 3BHK + Deck & Spa" />
-      </div>
-
-      <div class="panel">
-        <h3>Layout Sizes & Wall Height</h3>
-        <label for="layoutPresetSelect">Pre-Built Layout Size</label>
-        <select id="layoutPresetSelect">
-          <option value="ref_48x26" selected>48×26 ft Residence + Deck & Spa (Reference)</option>
-          <option value="compact_20x30">20×30 ft Compact 1BHK Plan</option>
-          <option value="standard_30x40">30×40 ft Standard 2BHK + Study</option>
-          <option value="villa_40x60">40×60 ft Grand Villa + Patio</option>
-          <option value="custom">Custom Dimensions</option>
-        </select>
-
-        <div class="three-col mt-8">
-          <div>
-            <label for="plotWidth">Plot W (ft)</label>
-            <input type="number" id="plotWidth" min="16" max="120" step="1" value="48" />
-          </div>
-          <div>
-            <label for="plotLength">Plot L (ft)</label>
-            <input type="number" id="plotLength" min="16" max="120" step="1" value="26" />
-          </div>
-          <div>
-            <label for="wallHeightInput">Wall Ht (ft)</label>
-            <input type="number" id="wallHeightInput" min="7" max="18" step="0.5" value="10" />
+  <main>
+    <!-- B. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Civil Construction + Electrical Contracting</p>
+          <h1>One team for your structure <span>and your power.</span></h1>
+          <p class="lead">Integrated civil and electrical execution, planned to stay on schedule, with transparent costs and safety at every stage.</p>
+          <div class="btn-row">
+            <a href="#enquiry" class="btn btn-accent">Start a Conversation</a>
+            <a href="#services" class="btn btn-light">Explore Services</a>
           </div>
         </div>
-
-        <label class="checkbox-row mt-8">
-          <input type="checkbox" id="showWallDimsToggle" checked />
-          <span>Show Wall Lengths & Heights</span>
-        </label>
-
-        <button type="button" id="applySizeBtn" class="btn btn-dark btn-full mt-8">
-          Apply Layout Size
-        </button>
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQ4MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0ODAiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI1MjAiIGN5PSI5MCIgcj0iNDQiIGZpbGw9IiNmZGU2OGEiLz48cmVjdCB4PSIwIiB5PSIzOTAiIHdpZHRoPSI2NDAiIGhlaWdodD0iOTAiIHJ4PSIwIiBmaWxsPSIjNDc1NTY5Ii8+PHJlY3QgeD0iNzAiIHk9IjE1MCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIyNDAiIHJ4PSIwIiBmaWxsPSIjY2JkNWUxIi8+PHJlY3QgeD0iNjAiIHk9IjE0NCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMiIgcng9IjAiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSI2MCIgeT0iMjA0IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEyIiByeD0iMCIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjYwIiB5PSIyNjQiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTIiIHJ4PSIwIiBmaWxsPSIjMGYyOTQyIi8+PHJlY3QgeD0iNjAiIHk9IjMyNCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMiIgcng9IjAiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSI2MCIgeT0iMzg0IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEyIiByeD0iMCIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjkwIiB5PSIxNzAiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNCIgcng9IjAiIGZpbGw9IiNmZGU2OGEiLz48cmVjdCB4PSIxNTUiIHk9IjE3MCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM0IiByeD0iMCIgZmlsbD0iIzdkZDNmYyIvPjxyZWN0IHg9IjIyMCIgeT0iMTcwIiB3aWR0aD0iNDQiIGhlaWdodD0iMzQiIHJ4PSIwIiBmaWxsPSIjZmRlNjhhIi8+PHJlY3QgeD0iOTAiIHk9IjIzMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM0IiByeD0iMCIgZmlsbD0iI2ZkZTY4YSIvPjxyZWN0IHg9IjE1NSIgeT0iMjMwIiB3aWR0aD0iNDQiIGhlaWdodD0iMzQiIHJ4PSIwIiBmaWxsPSIjN2RkM2ZjIi8+PHJlY3QgeD0iMjIwIiB5PSIyMzAiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNCIgcng9IjAiIGZpbGw9IiNmZGU2OGEiLz48cmVjdCB4PSI5MCIgeT0iMjkwIiB3aWR0aD0iNDQiIGhlaWdodD0iMzQiIHJ4PSIwIiBmaWxsPSIjZmRlNjhhIi8+PHJlY3QgeD0iMTU1IiB5PSIyOTAiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNCIgcng9IjAiIGZpbGw9IiM3ZGQzZmMiLz48cmVjdCB4PSIyMjAiIHk9IjI5MCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM0IiByeD0iMCIgZmlsbD0iI2ZkZTY4YSIvPjxwYXRoIGQ9Ik0zODAgMzkwVjcwIE00MTAgMzkwVjcwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM4MCAzOTBMNDEwIDM2ME0zODAgMzYwSDQxMCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zODAgMzYwTDQxMCAzMzBNMzgwIDMzMEg0MTAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzgwIDMzMEw0MTAgMzAwTTM4MCAzMDBINDEwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM4MCAzMDBMNDEwIDI3ME0zODAgMjcwSDQxMCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zODAgMjcwTDQxMCAyNDBNMzgwIDI0MEg0MTAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzgwIDI0MEw0MTAgMjEwTTM4MCAyMTBINDEwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM4MCAyMTBMNDEwIDE4ME0zODAgMTgwSDQxMCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zODAgMTgwTDQxMCAxNTBNMzgwIDE1MEg0MTAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzgwIDE1MEw0MTAgMTIwTTM4MCAxMjBINDEwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM4MCAxMjBMNDEwIDkwTTM4MCA5MEg0MTAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjAwIDcwSDQ2MCBNMzk1IDQwTDIwMCA3MCBNMzk1IDQwTDQ2MCA3MCBNMzk1IDQwVjcwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIzMCA3MFYxMjAiIHN0cm9rZT0iIzBmMjk0MiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIyMDUiIHk9IjEyMCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjE2IiByeD0iMCIgZmlsbD0iIzBmMjk0MiIvPjxwYXRoIGQ9Ik01NDAgMzkwVjE5MCBNNTE1IDIwNUg1NjUgTTUyMCAyMzBINTYwIiBzdHJva2U9IiMwZjI5NDIiIHN0cm9rZS13aWR0aD0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTUxNSAyMDVRNDIwIDI2MCAyOTAgMjIwIE01NjUgMjA1UTYxMCAyMzUgNjQwIDIyNSIgc3Ryb2tlPSIjMGYyOTQyIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjQ1MCIgeT0iMzUwIiB3aWR0aD0iNzAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjU5ZTBiIi8+PHJlY3QgeD0iMzI1IiB5PSIzNjUiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyNSIgcng9IjAiIGZpbGw9IiNiNDUzMDkiLz48L3N2Zz4=" alt="Illustration of a building under construction with a crane and power lines" class="hero-img">
       </div>
+      <div class="container stats">
+        <div><strong>Turnkey</strong><span>Civil + Electrical</span></div>
+        <div><strong>Milestone</strong><span>Transparent progress</span></div>
+        <div><strong>Safety First</strong><span>Quality checks at each stage</span></div>
+      </div>
+    </section>
 
-      <div class="panel" id="tools2DPanel">
-        <h3>Click & Drag Tools</h3>
-        <div class="tool-grid">
-          <button type="button" class="tool-btn active" data-tool="select">Select / Multi</button>
-          <button type="button" class="tool-btn" data-tool="wall">Wall (Drag)</button>
-          <button type="button" class="tool-btn" data-tool="niche">Wall Niche (Dashed)</button>
-          <button type="button" class="tool-btn" data-tool="door">Door (Drag)</button>
-          <button type="button" class="tool-btn" data-tool="window">Window (Drag)</button>
-          <button type="button" class="tool-btn" data-tool="column">Column (Drag)</button>
-          <button type="button" class="tool-btn" data-tool="room">Room (Drag)</button>
-          <button type="button" class="tool-btn" data-tool="furniture">Furniture / Item</button>
-          <button type="button" class="tool-btn" data-tool="electrical">Electrical Pt</button>
-          <button type="button" class="tool-btn" data-tool="textbox">Text Box</button>
-          <button type="button" class="tool-btn" data-tool="arrow">Arrow (Drag)</button>
-          <button type="button" class="tool-btn danger" data-tool="erase">Erase</button>
+    <!-- C. Company & Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What we do</p>
+          <h2>Civil and electrical, without the coordination gaps</h2>
+          <p>JMJ Electricals and Constructions brings structural civil work and electrical systems together, from conduit laying and load distribution to testing and safety compliance.</p>
         </div>
-
-        <div class="mt-10 hidden" id="subTypeBox">
-          <label for="itemSubType" id="subTypeLabel">Item Type</label>
-          <select id="itemSubType"></select>
-        </div>
-
-        <div class="snap-indicator mt-8" id="snapIndicator">
-          Mode: <strong>Free Drag</strong> (Hold <kbd>Shift</kbd> for 2ft grid snap)
-        </div>
-
-        <div class="two-col mt-10">
-          <button type="button" id="undoBtn" class="btn btn-outline btn-sm">Undo</button>
-          <button type="button" id="resetPresetBtn" class="btn btn-outline btn-sm">Reset Design</button>
+        <div class="grid grid-4">
+          <article class="card service-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNlMGYyZmUiLz48cmVjdCB4PSIwIiB5PSIyMDUiIHdpZHRoPSI0MDAiIGhlaWdodD0iNDUiIHJ4PSIwIiBmaWxsPSIjOTRhM2I4Ii8+PHJlY3QgeD0iNDAiIHk9IjE3NSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjEwMCIgeT0iMTc1IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTYwIiB5PSIxNzUiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIyMjAiIHk9IjE3NSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjI4MCIgeT0iMTc1IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTAiIHk9IjE0NyIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjcwIiB5PSIxNDciIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxMzAiIHk9IjE0NyIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjE5MCIgeT0iMTQ3IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMjUwIiB5PSIxNDciIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSI0MCIgeT0iMTE5IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTAwIiB5PSIxMTkiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxNjAiIHk9IjExOSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjIyMCIgeT0iMTE5IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMjgwIiB5PSIxMTkiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxMCIgeT0iOTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSI3MCIgeT0iOTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxMzAiIHk9IjkxIiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTkwIiB5PSI5MSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjI1MCIgeT0iOTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSI0MCIgeT0iNjMiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxMDAiIHk9IjYzIiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTYwIiB5PSI2MyIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjIyMCIgeT0iNjMiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIyODAiIHk9IjYzIiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHBhdGggZD0iTTI3MCAxOTVhNTAgNTAgMCAwIDEgMTAwIDB6IiBmaWxsPSIjZjU5ZTBiIi8+PHJlY3QgeD0iMjU4IiB5PSIxOTIiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTMiIHJ4PSI2IiBmaWxsPSIjZDk3NzA2Ii8+PHJlY3QgeD0iMzEyIiB5PSIxNDUiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzMCIgcng9IjQiIGZpbGw9IiNmYmJmMjQiLz48L3N2Zz4=" alt="Illustration of a brick wall and hard hat">
+            <div class="card-body">
+              <h3>Civil Construction</h3>
+              <ul class="ticks">
+                <li>Turnkey building works</li>
+                <li>Structural milestones</li>
+                <li>Material and quality standards</li>
+              </ul>
+              <a href="#enquiry" class="text-link" data-service="Civil">Request Info →</a>
+            </div>
+          </article>
+          <article class="card service-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSIxMTAiIHk9IjI1IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjIwMCIgcng9IjEwIiBmaWxsPSIjY2JkNWUxIi8+PHJlY3QgeD0iMTI1IiB5PSI0MCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNzAiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTQwIiB5PSI2MCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjE0NyIgeT0iNjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjAiIGZpbGw9IiMyMmM1NWUiLz48cmVjdCB4PSIxNzIiIHk9IjYwIiB3aWR0aD0iMjQiIGhlaWdodD0iMzIiIHJ4PSIzIiBmaWxsPSIjMGYyOTQyIi8+PHJlY3QgeD0iMTc5IiB5PSI2NiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMCIgZmlsbD0iI2Y1OWUwYiIvPjxyZWN0IHg9IjIwNCIgeT0iNjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIzMiIgcng9IjMiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSIyMTEiIHk9IjY2IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIwIiBmaWxsPSIjZjU5ZTBiIi8+PHJlY3QgeD0iMjM2IiB5PSI2MCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjI0MyIgeT0iNjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjAiIGZpbGw9IiMyMmM1NWUiLz48cmVjdCB4PSIxNDAiIHk9IjEwNSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjE0NyIgeT0iMTExIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIwIiBmaWxsPSIjZjU5ZTBiIi8+PHJlY3QgeD0iMTcyIiB5PSIxMDUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIzMiIgcng9IjMiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSIxNzkiIHk9IjExMSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMCIgZmlsbD0iI2Y1OWUwYiIvPjxyZWN0IHg9IjIwNCIgeT0iMTA1IiB3aWR0aD0iMjQiIGhlaWdodD0iMzIiIHJ4PSIzIiBmaWxsPSIjMGYyOTQyIi8+PHJlY3QgeD0iMjExIiB5PSIxMTEiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjAiIGZpbGw9IiMyMmM1NWUiLz48cmVjdCB4PSIyMzYiIHk9IjEwNSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjI0MyIgeT0iMTExIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIwIiBmaWxsPSIjZjU5ZTBiIi8+PHJlY3QgeD0iMTQwIiB5PSIxNTAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIzMiIgcng9IjMiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSIxNDciIHk9IjE1NiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMCIgZmlsbD0iI2Y1OWUwYiIvPjxyZWN0IHg9IjE3MiIgeT0iMTUwIiB3aWR0aD0iMjQiIGhlaWdodD0iMzIiIHJ4PSIzIiBmaWxsPSIjMGYyOTQyIi8+PHJlY3QgeD0iMTc5IiB5PSIxNTYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjAiIGZpbGw9IiMyMmM1NWUiLz48cmVjdCB4PSIyMDQiIHk9IjE1MCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjIxMSIgeT0iMTU2IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIwIiBmaWxsPSIjZjU5ZTBiIi8+PHJlY3QgeD0iMjM2IiB5PSIxNTAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIzMiIgcng9IjMiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSIyNDMiIHk9IjE1NiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMCIgZmlsbD0iI2Y1OWUwYiIvPjxwYXRoIGQ9Ik0xMTAgNzBINjBWMjUwIE0xMTAgMTIwSDM1VjI1MCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjciIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yOTAgOTBIMzQ1VjAgTTI5MCAxNTBIMzcwVjAiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzQ1IDE1MGwtMjggNDVoMjBsLTggMzggMzQtNTJoLTIxbDEyLTMxeiIgZmlsbD0iI2Y1OWUwYiIvPjwvc3ZnPg==" alt="Illustration of an electrical distribution panel">
+            <div class="card-body">
+              <h3>Electrical Contracting</h3>
+              <ul class="ticks">
+                <li>Wiring and conduit routing</li>
+                <li>Panels and switchgear</li>
+                <li>Load distribution and safety checks</li>
+              </ul>
+              <a href="#enquiry" class="text-link" data-service="Electrical">Request Info →</a>
+            </div>
+          </article>
+          <article class="card service-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNmZWYzYzciLz48cmVjdCB4PSI5MCIgeT0iMTAwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjgwIiByeD0iMTYiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSI3MCIgeT0iMTQwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjU1IiByeD0iMTIiIGZpbGw9IiMxNzNiNWUiLz48cGF0aCBkPSJNOTUgMTk1djIwTTMwNSAxOTV2MjAiIHN0cm9rZT0iI2I0NTMwOSIgc3Ryb2tlLXdpZHRoPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" alt="Illustration of a sofa">
+            <div class="card-body">
+              <h3>Furniture</h3>
+              <ul class="ticks">
+                <li>Optional furniture customization</li>
+                <li>Material and finish choices</li>
+                <li>Planned around your room layout</li>
+              </ul>
+              <a href="build.html" class="text-link">Customize →</a>
+            </div>
+          </article>
+          <article class="card service-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiMxNzNiNWUiLz48cGF0aCBkPSJNMCAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNSAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01MCAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik03NSAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMDAgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTI1IDBWMjUwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE1MCAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzUgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjAwIDBWMjUwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIyNSAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNTAgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjc1IDBWMjUwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTMwMCAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMjUgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzUwIDBWMjUwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM3NSAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik00MDAgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMCAwSDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDI1SDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDUwSDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDc1SDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDEwMEg0MDAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMCAxMjVINDAwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTAgMTUwSDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDE3NUg0MDAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMCAyMDBINDAwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTAgMjI1SDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDI1MEg0MDAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNjAgMjEwVjkwTDE3MCAzNUwyODAgOTBWMjEwWiBNNjAgMTUwSDI4ME0xNTAgMjEwVjE2NUgxOTBWMjEwIE04NSAxMDVIMTMwVjEzMkg4NVogTTIxMCAxMDVIMjU1VjEzMkgyMTBaIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI4MCAxODBIMzMwVjYwSDM2NSBNMzMwIDEyMEgzNjUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIzNjUiIGN5PSI2MCIgcj0iOCIgZmlsbD0iI2Y1OWUwYiIvPjxjaXJjbGUgY3g9IjM2NSIgY3k9IjEyMCIgcj0iOCIgZmlsbD0iI2Y1OWUwYiIvPjwvc3ZnPg==" alt="Illustration of a building blueprint">
+            <div class="card-body">
+              <h3>End-to-End Execution</h3>
+              <ul class="ticks">
+                <li>Unified planning</li>
+                <li>BOQ and cost clarity</li>
+                <li>Progress tracking and milestone billing</li>
+              </ul>
+              <a href="#enquiry" class="text-link" data-service="Both">Request Info →</a>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="panel" id="customize3DPanel">
-        <h3>3D Finishes & Camera</h3>
+    <!-- D. Process -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How we work</p>
+          <h2>Our construction and execution process</h2>
+        </div>
+        <ol class="steps">
+          <li><h3>Consultation</h3><p>We understand your site, requirements and budget.</p></li>
+          <li><h3>Planning, BOQ &amp; Quotation</h3><p>You receive a plan and a clear itemised estimate.</p></li>
+          <li><h3>Execution</h3><p>Civil and electrical work with stage-wise quality and safety checks.</p></li>
+          <li><h3>Updates &amp; Billing</h3><p>Regular progress updates with milestone-based billing.</p></li>
+          <li><h3>Inspection &amp; Handover</h3><p>Final testing, inspection and project handover.</p></li>
+        </ol>
+      </div>
+    </section>
 
-        <label for="wallColorSelect">Wall Plaster / Paint</label>
-        <select id="wallColorSelect">
-          <option value="#d4d4d8" selected>Architectural Concrete (#D4D4D8)</option>
-          <option value="#f8fafc">Warm Alabaster (#F8FAFC)</option>
-          <option value="#fef3c7">Soft Sand (#FEF3C7)</option>
-          <option value="#e2e8f0">Mist Grey (#E2E8F0)</option>
-        </select>
-
-        <label for="floorTileSelect" class="mt-10">Interior Flooring</label>
-        <select id="floorTileSelect">
-          <option value="oak" selected>Natural Oak Plank (Reference)</option>
-          <option value="marble">Polished Stone Tile</option>
-          <option value="vitrified">Matte Vitrified Tile</option>
-        </select>
-
-        <label class="checkbox-row mt-10">
-          <input type="checkbox" id="showElectricalToggle" checked />
-          <span>Show Electrical & Sockets</span>
-        </label>
-
-        <div class="mt-10">
-          <label>3D Camera Mode</label>
-          <div class="two-col mt-6">
-            <button type="button" id="orbitModeBtn" class="btn btn-dark btn-sm">Cutaway Orbit</button>
-            <button type="button" id="walkModeBtn" class="btn btn-outline btn-sm">Walkthrough</button>
+    <!-- E. Availability (edit these to match real details) -->
+    <section class="section" id="availability">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Availability</p>
+          <h2>Project slots and service coverage</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card pad">
+            <span class="badge"><i></i> Accepting Enquiries</span>
+            <h3>Current status</h3>
+            <p>Open for new residential and commercial project enquiries.</p>
           </div>
-          <p class="hint mt-6" id="walkHint">
-            Drag to rotate • Scroll to zoom • Right-drag to pan.
-          </p>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Center Main Viewport + Bottom 2D Zoom Bar -->
-    <main class="viewport">
-      <div id="view2D" class="canvas-wrapper">
-        <div class="canvas-scroll-area" id="canvasScrollArea">
-          <canvas id="floorCanvas" width="1080" height="660"></canvas>
-        </div>
-
-        <div class="zoom-bar" role="toolbar" aria-label="2D Floor Plan Zoom Controls">
-          <span class="zoom-label">2D Zoom</span>
-          <button type="button" id="zoomOutBtn" class="btn btn-sm" title="Zoom Out">−</button>
-          <input type="range" id="zoomSlider" min="50" max="250" step="10" value="100" aria-label="Zoom Percentage" />
-          <button type="button" id="zoomInBtn" class="btn btn-sm" title="Zoom In">+</button>
-          <span id="zoomReadout" class="zoom-readout">100%</span>
-          <button type="button" id="zoomResetBtn" class="btn btn-sm btn-outline">Reset</button>
-        </div>
-      </div>
-
-      <div id="view3D" class="canvas-wrapper hidden">
-        <div id="threeContainer"></div>
-        <div class="overlay-badge">
-          3D Architectural Preview — Drag to orbit, Scroll to zoom (W/A/S/D or Arrows in Walkthrough)
-        </div>
-      </div>
-    </main>
-
-    <!-- Permanent Right Sidebar: Selected Item(s) Properties -->
-    <aside class="right-panel" aria-label="Selected Item Properties">
-      <div class="panel">
-        <h3>Item Inspector & Dimensions</h3>
-        <p class="hint" id="inspectorEmptyMsg">
-          Click any item to adjust its length, width, height, or name. Drag a box in Select mode or hold <kbd>Ctrl</kbd> to select multiple items.
-        </p>
-
-        <div id="multiSelectBox" class="hidden">
-          <div class="badge-type" id="multiCountBadge">2 ITEMS SELECTED</div>
-          <p class="hint mt-8">
-            Drag any selected item to move the group together, rotate all, or press <kbd>Delete</kbd> to remove them.
-          </p>
-          <div class="two-col mt-10">
-            <button type="button" id="multiRotateCcwBtn" class="btn btn-outline btn-sm">↺ -90°</button>
-            <button type="button" id="multiRotateCwBtn" class="btn btn-amber btn-sm">↻ +90° (<kbd>R</kbd>)</button>
+          <div class="card pad">
+            <h3>Service areas</h3>
+            <p>[Add the cities and regions you cover]</p>
           </div>
-          <button type="button" id="multiDeleteBtn" class="btn btn-danger-fill btn-full mt-8">
-            Delete Selected (<kbd>Del</kbd>)
-          </button>
-        </div>
-
-        <div id="inspectorForm" class="hidden">
-          <div class="badge-type" id="propItemCategory">WALL</div>
-
-          <div class="mt-8" id="propNameGroup">
-            <label for="propNameInput" id="propNameLabel">Name / Label</label>
-            <input type="text" id="propNameInput" placeholder="Enter name or note" />
+          <div class="card pad">
+            <h3>Working hours</h3>
+            <p>Mon – Sat: 9:00 AM – 6:00 PM<br>Site visits by appointment</p>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="mt-8 hidden" id="propArrowStyleGroup">
-            <label for="propArrowStyleSelect">Arrow Style</label>
-            <select id="propArrowStyleSelect">
-              <option value="single">Single Arrow (→)</option>
-              <option value="double">Double-Headed Arrow (↔)</option>
-              <option value="callout">Callout Leader Arrow</option>
+    <!-- F. Benefits -->
+    <section class="section section-dark" id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why choose JMJ</p>
+          <h2>Built around clarity and accountability</h2>
+        </div>
+        <div class="grid grid-4">
+          <div class="benefit"><span class="icon">🤝</span><h3>Unified Coordination</h3><p>Fewer handoff delays between structural and electrical stages.</p></div>
+          <div class="benefit"><span class="icon">📋</span><h3>Cost &amp; BOQ Transparency</h3><p>Clear estimates and milestone tracking instead of guesswork.</p></div>
+          <div class="benefit"><span class="icon">🦺</span><h3>Quality &amp; Safety</h3><p>Structured stage checks and accountable execution.</p></div>
+          <div class="benefit"><span class="icon">💬</span><h3>Clear Communication</h3><p>Direct updates instead of scattered calls and messages.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Testimonials (cards are generated by script.js) -->
+    <section class="section section-alt" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Testimonials</p>
+          <h2>What our clients say</h2>
+          <p class="note">Placeholder cards. Replace them with real client feedback before publishing.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter testimonials">
+          <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="civil" aria-pressed="false">Civil</button>
+          <button class="chip" data-filter="electrical" aria-pressed="false">Electrical</button>
+          <button class="chip" data-filter="turnkey" aria-pressed="false">Turnkey</button>
+        </div>
+        <div class="testimonial" id="testimonial-card" aria-live="polite"></div>
+        <div class="carousel-controls">
+          <button class="round-btn" id="prev-btn" aria-label="Previous testimonial">←</button>
+          <span id="counter"></span>
+          <button class="round-btn" id="next-btn" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container" style="max-width:760px">
+        <div class="section-head"><h2>Frequently asked questions</h2></div>
+        <details class="card pad"><summary><strong>What does JMJ do?</strong></summary><p>We handle civil construction and electrical contracting as one team.</p></details>
+        <details class="card pad"><summary><strong>Can I share my own blueprint?</strong></summary><p>Yes. Upload it on the Build Project page.</p></details>
+        <details class="card pad"><summary><strong>How is the cost estimated?</strong></summary><p>From your requirements, materials, quantities and labour charges. The company reviews each quotation before you receive it.</p></details>
+        <details class="card pad"><summary><strong>How are payments made?</strong></summary><p>Billing is linked to project milestones.</p></details>
+      </div>
+    </section>
+
+    <!-- H. Quick Enquiry -->
+    <section class="section section-alt" id="enquiry">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Start a conversation</p>
+          <h2>Tell us about your project</h2>
+          <p>Share a few details about the work you need, whether it is civil, electrical, both, or a quotation.</p>
+        </div>
+        <form class="card pad enquiry-form" id="enquiry-form" novalidate>
+          <label>Name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Phone or Email<input type="text" name="contact" required></label>
+          <label>Service Needed
+            <select name="service" id="service-select" required>
+              <option value="">Select a service</option>
+              <option>Civil</option>
+              <option>Electrical</option>
+              <option>Both</option>
+              <option>Quotation / Blueprint</option>
             </select>
-          </div>
+          </label>
+          <label>Brief Message<textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="btn btn-accent">Send Enquiry</button>
+          <div class="form-status" role="status"></div>
+        </form>
+      </div>
+    </section>
 
-          <div class="two-col mt-8" id="propSizeGroup">
-            <div>
-              <label for="propLengthInput">Length / W (ft)</label>
-              <input type="number" id="propLengthInput" min="0.2" max="120" step="0.1" />
-            </div>
-            <div>
-              <label for="propWidthInput">Width / D (ft)</label>
-              <input type="number" id="propWidthInput" min="0.2" max="120" step="0.1" />
-            </div>
+    <!-- I. Contact (replace bracketed details) -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2>Get in touch</h2>
+        </div>
+        <div class="two-col">
+          <div>
+            <ul class="contact-list">
+              <li><strong>Office</strong>[Your office address]</li>
+              <li><strong>Phone</strong>[Your phone number]</li>
+              <li><strong>Email</strong>[Your email address]</li>
+              <li><strong>Hours</strong>Mon – Sat, 9:00 AM – 6:00 PM</li>
+            </ul>
+            <!-- Replace this image with a Google Maps <iframe> -->
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNlMmU4ZjAiLz48cGF0aCBkPSJNMCA3MEw2MDAgMTIwIE0wIDIzMEw2MDAgMTkwIE0xNTAgMEwyMTAgMzAwIE00MzAgMEwzNzAgMzAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDE1MEg2MDAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSI0MCIgeT0iMTAwIiB3aWR0aD0iNzAiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjYmJmN2QwIi8+PHJlY3QgeD0iNDYwIiB5PSIyMTUiIHdpZHRoPSI5MCIgaGVpZ2h0PSI1NSIgcng9IjYiIGZpbGw9IiNiYmY3ZDAiLz48cGF0aCBkPSJNMzAwIDE2NWMtMTgtMjYtMzAtMzktMzAtNTdhMzAgMzAgMCAwIDEgNjAgMGMwIDE4LTEyIDMxLTMwIDU3eiIgZmlsbD0iIzBmMjk0MiIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjEwOCIgcj0iMTEiIGZpbGw9IiNmZmZmZmYiLz48dGV4dCB4PSIzMDAiIHk9IjI2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMGYyOTQyIj5NYXAgcGxhY2Vob2xkZXI8L3RleHQ+PC9zdmc+" alt="Map placeholder" class="map">
           </div>
-
-          <div class="two-col mt-8" id="propHeightRotGroup">
-            <div id="propHeightBox">
-              <label for="propHeightInput">Wall Height (ft)</label>
-              <input type="number" id="propHeightInput" min="3" max="24" step="0.5" />
-            </div>
-            <div id="propRotBox">
-              <label for="propRotationInput">Rotation (°)</label>
-              <input type="number" id="propRotationInput" min="0" max="359" step="15" />
-            </div>
-          </div>
-
-          <div class="two-col mt-8">
-            <div>
-              <label for="propXInput">Pos X (ft)</label>
-              <input type="number" id="propXInput" min="0" max="120" step="0.1" />
-            </div>
-            <div>
-              <label for="propYInput">Pos Y (ft)</label>
-              <input type="number" id="propYInput" min="0" max="120" step="0.1" />
-            </div>
-          </div>
-
-          <div class="two-col mt-10" id="propRotateBtns">
-            <button type="button" id="rotateCcwBtn" class="btn btn-outline btn-sm">↺ -90°</button>
-            <button type="button" id="rotateCwBtn" class="btn btn-amber btn-sm">↻ +90° (<kbd>R</kbd>)</button>
-          </div>
-
-          <button type="button" id="deleteSelectedBtn" class="btn btn-danger-fill btn-full mt-8">
-            Delete Selected (<kbd>Del</kbd>)
-          </button>
+          <form class="card pad enquiry-form" id="contact-form" novalidate>
+            <label>Full Name<input type="text" name="name" autocomplete="name" required></label>
+            <label>Phone or Email<input type="text" name="contact" required></label>
+            <label>Subject<input type="text" name="service" required></label>
+            <label>Details<textarea name="message" rows="5" required></textarea></label>
+            <button type="submit" class="btn btn-primary">Request Callback</button>
+            <div class="form-status" role="status"></div>
+          </form>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="panel status-panel">
-        <h3>Plan Summary</h3>
-        <div id="wallScheduleInfo">Total Wall Run: 0 ft • Wall Ht: 10 ft</div>
-        <div id="countsInfo" class="mt-6">Walls: 0 • Rooms: 0 • Items: 0</div>
-        <div class="hint mt-8">
-          <strong>Tips:</strong><br />
-          • Drag box in Select mode for multi-select<br />
-          • <kbd>Delete</kbd> / <kbd>Backspace</kbd> deletes selection<br />
-          • <kbd>R</kbd> rotates • Hold <kbd>Shift</kbd> to snap 2 ft
-        </div>
-        <div id="exportStatus" class="export-msg hidden mt-8"></div>
+  <!-- J. Footer -->
+  <footer class="footer">
+    <div class="container grid grid-4">
+      <div>
+        <span class="logo-slot"></span>
+        <h4>JMJ Electricals and Constructions</h4>
+        <p>Building structures. Powering spaces.</p>
       </div>
-    </aside>
-  </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#availability">Availability</a>
+        <a href="#benefits">Why JMJ</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+        <a href="build.html">Build Project</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div>
+        <h4>Services &amp; Contact</h4>
+        <a href="#services">Civil Construction</a>
+        <a href="#services">Electrical Contracting</a>
+        <a href="#services">Furniture</a>
+        <a href="#services">End-to-End Execution</a>
+        <p>[Phone number]<br>[Email address]<br>Mon – Sat, 9 AM – 6 PM</p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <!-- Replace # with your profile URLs -->
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year"></span> JMJ Electricals and Constructions. All rights reserved.</p>
+  </footer>
 
-  <script type="module" src="blueprint.js"></script>
+  <a href="#enquiry" class="floating-chat">💬 <span></span></a>
+
+  <script src="script.js"></script>
 </body>
 </html>
