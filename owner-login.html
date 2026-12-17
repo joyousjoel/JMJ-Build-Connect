@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Login | JMJ Electricals and Constructions</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-wrap {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      place-items: center;
+      padding: 48px 16px;
+      background: var(--surface);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px;
+      border-top: 4px solid var(--navy);
+    }
+    .auth-form { display: grid; gap: 16px; }
+    .auth-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+    .auth-form input {
+      width: 100%;
+      padding: 12px;
+      font: inherit;
+      font-weight: 400;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .auth-note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a href="index.html" class="brand">
+        <span class="logo-slot"></span>
+        <span class="brand-name">JMJ <small>Electricals and Constructions</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">Home</a>
+        <a href="login.html" class="btn btn-outline">Customer Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="card auth-card">
+      <p class="eyebrow">Module 1 · Sub-module 1</p>
+      <h1 style="font-size: 1.75rem; margin-bottom: 6px;">Owner Authentication</h1>
+      <p class="note" style="margin-bottom: 20px;">Sign in to access the JMJ BuildConnect centralized Owner Interface.</p>
+
+      <form class="auth-form" id="owner-login-form" novalidate>
+        <label>
+          Owner Email
+          <input type="email" id="owner-email" autocomplete="email" required placeholder="owner@jmjbuild.com">
+        </label>
+        <label>
+          Password
+          <input type="password" id="owner-password" autocomplete="current-password" required placeholder="Enter password">
+        </label>
+        <button type="submit" class="btn btn-primary">Sign In to Owner Portal</button>
+        <div class="form-status" id="owner-status" role="status"></div>
+      </form>
+
+      <div class="auth-note">
+        <strong>Prototype Demo Credential:</strong><br>
+        Email: <code>owner@jmjbuild.com</code><br>
+        Password: <code>owner123</code>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const OWNER_SESSION_KEY = 'jmj_owner_session';
+    const DEMO_OWNER = {
+      name: 'JMJ Company Owner',
+      email: 'owner@jmjbuild.com',
+      password: 'owner123',
+      role: 'owner'
+    };
+
+    if (localStorage.getItem(OWNER_SESSION_KEY)) {
+      window.location.href = 'owner-dashboard.html';
+    }
+
+    document.getElementById('owner-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('owner-email').value.trim().toLowerCase();
+      const password = document.getElementById('owner-password').value;
+      const statusEl = document.getElementById('owner-status');
+
+      statusEl.classList.remove('error');
+
+      if (email === DEMO_OWNER.email && password === DEMO_OWNER.password) {
+        localStorage.setItem(OWNER_SESSION_KEY, JSON.stringify({
+          name: DEMO_OWNER.name,
+          email: DEMO_OWNER.email,
+          role: DEMO_OWNER.role,
+          loginTime: new Date().toISOString()
+        }));
+        window.location.href = 'owner-dashboard.html';
+      } else {
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Invalid owner credentials. Use owner@jmjbuild.com / owner123 for prototype access.';
+      }
+    });
+  </script>
+</body>
+</html>

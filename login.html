@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Login | JMJ Electricals and Constructions</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-wrap {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      place-items: center;
+      padding: 48px 16px;
+      background: var(--surface);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .auth-tabs button {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-tabs button.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .auth-form { display: grid; gap: 16px; }
+    .auth-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+    .auth-form input {
+      width: 100%;
+      padding: 12px;
+      font: inherit;
+      font-weight: 400;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .auth-note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a href="index.html" class="brand">
+        <span class="logo-slot"></span>
+        <span class="brand-name">JMJ <small>Electricals and Constructions</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">Home</a>
+        <a href="blueprint.html" class="btn btn-accent">Design Blueprint</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="card auth-card">
+      <p class="eyebrow">Client Portal</p>
+      <h1 style="font-size: 1.75rem; margin-bottom: 6px;">Welcome back</h1>
+      <p class="note" id="auth-subtitle" style="margin-bottom: 20px;">Sign in to track your project milestones, quotations, and blueprints.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tab-login" class="active" aria-selected="true">Sign In</button>
+        <button type="button" id="tab-register" aria-selected="false">Register</button>
+      </div>
+
+      <form class="auth-form" id="auth-form" novalidate>
+        <label id="name-field" style="display: none;">
+          Full Name
+          <input type="text" name="name" id="auth-name" autocomplete="name" placeholder="Your full name">
+        </label>
+        <label>
+          Email Address
+          <input type="email" name="email" id="auth-email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" id="auth-password" autocomplete="current-password" required placeholder="At least 6 characters">
+        </label>
+        <button type="submit" class="btn btn-accent" id="auth-submit">Sign In</button>
+        <div class="form-status" id="auth-status" role="status"></div>
+      </form>
+
+      <p class="auth-note">Prototype mode: credentials are stored locally in your browser until you connect a backend API.</p>
+    </div>
+  </main>
+
+  <script>
+    const USERS_KEY = 'jmj_users';
+    const SESSION_KEY = 'jmj_session';
+
+    // If already signed in, go straight to the dashboard
+    if (localStorage.getItem(SESSION_KEY)) {
+      window.location.href = 'dashboard.html';
+    }
+
+    let mode = 'login';
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const nameField = document.getElementById('name-field');
+    const submitBtn = document.getElementById('auth-submit');
+    const subtitle = document.getElementById('auth-subtitle');
+    const statusEl = document.getElementById('auth-status');
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isReg = mode === 'register';
+      tabLogin.classList.toggle('active', !isReg);
+      tabRegister.classList.toggle('active', isReg);
+      tabLogin.setAttribute('aria-selected', String(!isReg));
+      tabRegister.setAttribute('aria-selected', String(isReg));
+      nameField.style.display = isReg ? 'grid' : 'none';
+      submitBtn.textContent = isReg ? 'Create Account' : 'Sign In';
+      subtitle.textContent = isReg
+        ? 'Create a client account to manage your civil & electrical projects.'
+        : 'Sign in to track your project milestones, quotations, and blueprints.';
+      statusEl.textContent = '';
+      statusEl.classList.remove('error');
+    }
+
+    tabLogin.addEventListener('click', () => setMode('login'));
+    tabRegister.addEventListener('click', () => setMode('register'));
+
+    document.getElementById('auth-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+
+      statusEl.classList.remove('error');
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 6) {
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Enter a valid email and a password of at least 6 characters.';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+
+      if (mode === 'register') {
+        if (!name) {
+          statusEl.classList.add('error');
+          statusEl.textContent = 'Please enter your full name.';
+          return;
+        }
+        if (users.some((u) => u.email === email)) {
+          statusEl.classList.add('error');
+          statusEl.textContent = 'An account with this email already exists. Try signing in.';
+          return;
+        }
+        const newUser = { name, email, password };
+        users.push(newUser);
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: newUser.name, email: newUser.email }));
+        window.location.href = 'dashboard.html';
+        return;
+      }
+
+      const found = users.find((u) => u.email === email && u.password === password);
+      if (!found) {
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Invalid email or password. Register first if you do not have an account.';
+        return;
+      }
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ name: found.name, email: found.email }));
+      window.location.href = 'dashboard.html';
+    });
+
+    // Seed prototype demo customer account if not already present
+    const seededUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    if (!seededUsers.some((u) => u.email === 'customer@jmjbuild.com')) {
+        seededUsers.push({
+        name: 'Demo Customer',
+        email: 'customer@jmjbuild.com',
+        password: 'jmj1234',
+        role: 'customer',
+    });
+    localStorage.setItem(USERS_KEY, JSON.stringify(seededUsers));
+    }
+  </script>
+</body>
+</html>
