@@ -10,6 +10,13 @@ toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open'))
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
+// Apply scoped background image to the hero section only
+const heroBgSection = document.querySelector('.hero-bg-section[data-bg-image]');
+if (heroBgSection) {
+  const bgUrl = heroBgSection.dataset.bgImage;
+  heroBgSection.style.setProperty('--hero-bg-url', `url("${bgUrl}")`);
+}
+
 const links = document.querySelectorAll('.nav-links a');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -107,3 +114,96 @@ function handleSubmit(event) {
 
 document.getElementById('enquiry-form').addEventListener('submit', handleSubmit);
 document.getElementById('contact-form').addEventListener('submit', handleSubmit);
+
+// Build With Us modal & 2-step project intake flow
+(function initBuildFlow() {
+  const modal = document.getElementById('build-with-us-modal');
+  const openBtn = document.getElementById('open-build-modal');
+  const footerBuildLink = document.getElementById('footer-build-link');
+  const closeBtn = document.getElementById('close-build-modal');
+  const leadForm = document.getElementById('build-lead-form');
+  const leadStatus = document.getElementById('build-lead-status');
+
+  const mainLanding = document.getElementById('main-landing');
+  const intakeView = document.getElementById('project-intake-page');
+  const intakeSummary = document.getElementById('intake-lead-summary');
+  const backBtn = document.getElementById('back-to-home-btn');
+  const detailsForm = document.getElementById('project-details-form');
+  const intakeStatus = document.getElementById('intake-form-status');
+
+  if (!modal || !leadForm || !detailsForm) return;
+
+  let capturedLead = null;
+
+  function openModal(e) {
+    if (e) e.preventDefault();
+    leadStatus.textContent = '';
+    leadStatus.classList.remove('error');
+    modal.classList.add('open');
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+  }
+
+  openBtn?.addEventListener('click', openModal);
+  footerBuildLink?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  leadForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = leadForm.leadName.value.trim();
+    const phone = leadForm.leadPhone.value.trim();
+    const email = leadForm.leadEmail.value.trim();
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const phoneOk = phone.replace(/\D/g, '').length >= 10;
+
+    if (!name || !phoneOk || !emailOk) {
+      leadStatus.classList.add('error');
+      leadStatus.textContent = 'Please enter your name, a valid contact number, and a valid email ID.';
+      return;
+    }
+
+    capturedLead = { name, phone, email };
+    sessionStorage.setItem('jmj_build_lead', JSON.stringify(capturedLead));
+
+    closeModal();
+    if (mainLanding) mainLanding.style.display = 'none';
+    intakeView?.classList.add('active');
+    if (intakeSummary) intakeSummary.textContent = `${name} · ${phone} · ${email}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  backBtn?.addEventListener('click', () => {
+    intakeView?.classList.remove('active');
+    if (mainLanding) mainLanding.style.display = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  detailsForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const projectType = detailsForm.projectType.value.trim();
+    const location = detailsForm.location.value.trim();
+    const areaSqft = detailsForm.areaSqft.value.trim();
+    const details = detailsForm.details.value.trim();
+
+    if (!projectType || !location || !areaSqft || !details) {
+      intakeStatus.classList.add('error');
+      intakeStatus.textContent = 'Please complete the project type, location, area, and details.';
+      return;
+    }
+
+    const lead = capturedLead || JSON.parse(sessionStorage.getItem('jmj_build_lead') || '{}');
+    intakeStatus.classList.remove('error');
+    intakeStatus.textContent = `Submitted for ${lead.name || 'Customer'} (${lead.email || ''}) — ${projectType} at ${location} (${areaSqft} sq.ft).`;
+    detailsForm.reset();
+  });
+})();
