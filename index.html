@@ -3,14 +3,248 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JMJ BuildConnect</title>
-  <meta name="description" content="Civil construction and end-to-end execution.">
+  <title>JMJ Electricals and Constructions | BuildConnect</title>
+  <meta name="description" content="Civil construction and end-to-end execution by JMJ Electricals and Constructions.">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Desktop: nav links in the middle */
-    @media (min-width: 1241px) {
-      .nav-menu { flex: 1; }
-      .nav-links { margin-inline: auto; }
+    /* Stacked header: Brand left + Login/Build Project right; Nav links centered below */
+    .site-header .nav {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 12px 0;
+      min-height: auto;
+    }
+
+    .nav-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .nav-menu {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      flex: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-inline: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1240px) {
+      .site-header .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .nav-top-row {
+        width: auto;
+        flex: 1;
+      }
+
+      .nav-menu {
+        display: none;
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .nav-menu.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-top-row {
+        flex-wrap: wrap;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    /* Compact side-by-side cards for Company & Services */
+    #services .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    #services .service-card {
+      display: flex;
+      flex-direction: column;
+      max-height: none;
+    }
+
+    #services .service-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #f1f5f9;
+      padding: 6px;
+      display: block;
+    }
+
+    #services .service-card .card-body {
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    #services .service-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.1rem;
+    }
+
+    #services .service-card .ticks {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    #services .service-card .text-link {
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      #services .grid-2 { grid-template-columns: 1fr; }
+      #services .service-card img { height: 200px; }
+    }
+
+    /* About Us section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .about-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.2rem;
+    }
+
+    .about-metric {
+      padding: 1rem;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+
+    .about-metric strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #0f2942;
+      margin-bottom: 0.25rem;
+    }
+
+    .about-pillars {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid, .about-metrics { grid-template-columns: 1fr; }
+    }
+
+    /* Build With Us Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 28, 46, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(460px, 100%);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: 0;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #0f2942;
+    }
+
+    .modal-card h3 {
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      color: #56657a;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    /* Project Intake Page View (shown after modal submission) */
+    .project-intake-view {
+      display: none;
+      padding: 72px 0;
+      background: #f8fafc;
+      min-height: 75vh;
+    }
+
+    .project-intake-view.active {
+      display: block;
+    }
+
+    .intake-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      margin-bottom: 24px;
     }
   </style>
 </head>
@@ -19,35 +253,40 @@
   <!-- A. Navigation -->
   <header class="site-header" id="top">
     <nav class="container nav" aria-label="Main">
-      <a href="#top" class="brand">
-        <!-- LOGO: place <img src="logo.png" alt=""> inside this box -->
-        <span class="logo-slot"></span>
-        <span class="brand-name">JMJ <small>Constructions</small></span>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-top-row">
+        <a href="#top" class="brand">
+          <!-- LOGO: place <img src="logo.png" alt=""> inside this box -->
+          <span class="logo-slot"></span>
+          <span class="brand-name">JMJ BuildConnect <small>JMJ Electricals and Constructions</small></span>
+        </a>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <button type="button" class="btn btn-accent" id="open-build-modal">Build Project</button>
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
       <div class="nav-menu" id="nav-menu">
         <ul class="nav-links">
           <li><a href="#services">Services</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#benefits">Why JMJ</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#about">About Us</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="blueprint.html">Design Blueprint</a></li>
         </ul>
-        <div class="nav-actions">
-          <a href="login.html" class="btn btn-outline">Login</a>
-          <a href="build.html" class="btn btn-accent">Build Project</a>
-        </div>
       </div>
     </nav>
   </header>
 
-  <main>
-    <!-- B. Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
+  <main id="main-landing">
+    <!-- B. Hero (scoped background image with blur & translucent overlay) -->
+    <section class="hero hero-bg-section" data-bg-image="elite-prop-hmlP-v0vJ5o-unsplash.jpg">
+      <div class="container hero-content">
         <div>
           <p class="eyebrow">Civil Construction</p>
           <h1>One team for your <span>complete structure.</span></h1>
@@ -57,9 +296,8 @@
             <a href="#services" class="btn btn-light">Explore Services</a>
           </div>
         </div>
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQ4MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0ODAiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI1MjAiIGN5PSI5MCIgcj0iNDQiIGZpbGw9IiNmZGU2OGEiLz48cmVjdCB4PSIwIiB5PSIzOTAiIHdpZHRoPSI2NDAiIGhlaWdodD0iOTAiIHJ4PSIwIiBmaWxsPSIjNDc1NTY5Ii8+PHJlY3QgeD0iNzAiIHk9IjE1MCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIyNDAiIHJ4PSIwIiBmaWxsPSIjY2JkNWUxIi8+PHJlY3QgeD0iNjAiIHk9IjE0NCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMiIgcng9IjAiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSI2MCIgeT0iMjA0IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEyIiByeD0iMCIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjYwIiB5PSIyNjQiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTIiIHJ4PSIwIiBmaWxsPSIjMGYyOTQyIi8+PHJlY3QgeD0iNjAiIHk9IjMyNCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMiIgcng9IjAiIGZpbGw9IiMwZjI5NDIiLz48cmVjdCB4PSI2MCIgeT0iMzg0IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEyIiByeD0iMCIgZmlsbD0iIzBmMjk0MiIvPjxyZWN0IHg9IjkwIiB5PSIxNzAiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNCIgcng9IjAiIGZpbGw9IiNmZGU2OGEiLz48cmVjdCB4PSIxNTUiIHk9IjE3MCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM0IiByeD0iMCIgZmlsbD0iIzdkZDNmYyIvPjxyZWN0IHg9IjIyMCIgeT0iMTcwIiB3aWR0aD0iNDQiIGhlaWdodD0iMzQiIHJ4PSIwIiBmaWxsPSIjZmRlNjhhIi8+PHJlY3QgeD0iOTAiIHk9IjIzMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM0IiByeD0iMCIgZmlsbD0iI2ZkZTY4YSIvPjxyZWN0IHg9IjE1NSIgeT0iMjMwIiB3aWR0aD0iNDQiIGhlaWdodD0iMzQiIHJ4PSIwIiBmaWxsPSIjN2RkM2ZjIi8+PHJlY3QgeD0iMjIwIiB5PSIyMzAiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNCIgcng9IjAiIGZpbGw9IiNmZGU2OGEiLz48cmVjdCB4PSI5MCIgeT0iMjkwIiB3aWR0aD0iNDQiIGhlaWdodD0iMzQiIHJ4PSIwIiBmaWxsPSIjZmRlNjhhIi8+PHJlY3QgeD0iMTU1IiB5PSIyOTAiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNCIgcng9IjAiIGZpbGw9IiM3ZGQzZmMiLz48cmVjdCB4PSIyMjAiIHk9IjI5MCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjM0IiByeD0iMCIgZmlsbD0iI2ZkZTY4YSIvPjxwYXRoIGQ9Ik0zODAgMzkwVjcwIE00MTAgMzkwVjcwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM4MCAzOTBMNDEwIDM2ME0zODAgMzYwSDQxMCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zODAgMzYwTDQxMCAzMzBNMzgwIDMzMEg0MTAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzgwIDMzMEw0MTAgMzAwTTM4MCAzMDBINDEwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM4MCAzMDBMNDEwIDI3ME0zODAgMjcwSDQxMCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zODAgMjcwTDQxMCAyNDBNMzgwIDI0MEg0MTAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzgwIDI0MEw0MTAgMjEwTTM4MCAyMTBINDEwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM4MCAyMTBMNDEwIDE4ME0zODAgMTgwSDQxMCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zODAgMTgwTDQxMCAxNTBINDEwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM4MCAxNTBMNDEwIDEyME0zODAgMTIwSDQxMCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zODAgMTIwTDQxMCA5ME0zODAgOTBINDEwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIwMCA3MEg0NjAgTTM5NSA0MEwyMDAgNzAgTTM5NSA0MEw0NjAgNzAgTTM5NSA0MFY3MCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMzAgNzBWMTIwIiBzdHJva2U9IiMwZjI5NDIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMjA1IiB5PSIxMjAiIHdpZHRoPSI1MCIgaGVpZ2h0PSIxNiIgcng9IjAiIGZpbGw9IiMwZjI5NDIiLz48cGF0aCBkPSJNNTQwIDM5MFYxOTAgTTUxNSAyMDVINTY1IE01MjAgMjMwSDU2MCIgc3Ryb2tlPSIjMGYyOTQyIiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01MTUgMjA1UTQyMCAyNjAgMjkwIDIyMCBNNTY1IDIwNVE2MTAgMjM1IDY0MCAyMjUiIHN0cm9rZT0iIzBmMjk0MiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iNDUwIiB5PSIzNTAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNmNTllMGIiLz48cmVjdCB4PSIzMjUiIHk9IjM2NSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjI1IiByeD0iMCIgZmlsbD0iI2I0NTMwOSIvPjwvc3ZnPg==" alt="Illustration of a building under construction with a crane" class="hero-img">
       </div>
-      <div class="container stats">
+      <div class="container stats hero-content">
         <div><strong>Civil</strong><span>End-to-end execution</span></div>
         <div><strong>Milestone</strong><span>Transparent progress</span></div>
         <div><strong>Safety First</strong><span>Quality checks at each stage</span></div>
@@ -72,11 +310,13 @@
         <div class="section-head">
           <p class="eyebrow">What we do</p>
           <h2>Quality civil construction, built to last</h2>
-          <p>JMJ Constructions brings structural civil work and end-to-end execution together, from planning and BOQ clarity to final inspection and safety compliance.</p>
+          <p>JMJ Electricals and Constructions brings structural civil work and end-to-end execution together, from planning and BOQ clarity to final inspection and safety compliance.</p>
         </div>
         <div class="grid grid-2">
           <article class="card service-card">
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNlMGYyZmUiLz48cmVjdCB4PSIwIiB5PSIyMDUiIHdpZHRoPSI0MDAiIGhlaWdodD0iNDUiIHJ4PSIwIiBmaWxsPSIjOTRhM2I4Ii8+PHJlY3QgeD0iNDAiIHk9IjE3NSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjEwMCIgeT0iMTc1IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTYwIiB5PSIxNzUiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIyMjAiIHk9IjE3NSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjI4MCIgeT0iMTc1IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTAiIHk9IjE0NyIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjcwIiB5PSIxNDciIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxMzAiIHk9IjE0NyIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjE5MCIgeT0iMTQ3IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMjUwIiB5PSIxNDciIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSI0MCIgeT0iMTE5IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTAwIiB5PSIxMTkiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxNjAiIHk9IjExOSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjIyMCIgeT0iMTE5IiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMjgwIiB5PSIxMTkiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxMCIgeT0iOTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSI3MCIgeT0iOTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxMzAiIHk9IjkxIiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTkwIiB5PSI5MSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjI1MCIgeT0iOTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSI0MCIgeT0iNjMiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIxMDAiIHk9IjYzIiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHJlY3QgeD0iMTYwIiB5PSI2MyIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI0IiByeD0iMyIgZmlsbD0iI2MyNDEwYyIvPjxyZWN0IHg9IjIyMCIgeT0iNjMiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiNjMjQxMGMiLz48cmVjdCB4PSIyODAiIHk9IjYzIiB3aWR0aD0iNTYiIGhlaWdodD0iMjQiIHJ4PSIzIiBmaWxsPSIjYzI0MTBjIi8+PHBhdGggZD0iTTI3MCAxOTVhNTAgNTAgMCAwIDEgMTAwIDBaIiBmaWxsPSIjZjU5ZTBiIi8+PHJlY3QgeD0iMjU4IiB5PSIxOTIiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTMiIHJ4PSI2IiBmaWxsPSIjZDk3NzA2Ii8+PHJlY3QgeD0iMzEyIiB5PSIxNDUiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzMCIgcng9IjQiIGZpbGw9IiNmYmJmMjQiLz48L3N2Zz4=" alt="Illustration of a brick wall and hard hat">
+            <img
+              src="brian-babb-XbwHrt87mQ0-unsplash.jpg"
+              alt="Civil construction site and structural work">
             <div class="card-body">
               <h3>Civil Construction</h3>
               <ul class="ticks">
@@ -88,7 +328,9 @@
             </div>
           </article>
           <article class="card service-card">
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiMxNzNiNWUiLz48cGF0aCBkPSJNMCAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNSAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01MCAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik03NSAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMDAgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTI1IDBWMjUwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE1MCAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzUgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjAwIDBWMjUwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIyNSAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNTAgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjc1IDBWMjUwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTMwMCAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMjUgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzUwIDBWMjUwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM3NSAwVjI1MCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik00MDAgMFYyNTAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMCAwSDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDI1SDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDUwSDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDc1SDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDEwMEg0MDAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMCAxMjVINDAwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTAgMTUwSDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDE3NUg0MDAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMCAyMDBINDAwIiBzdHJva2U9IiMyNDQ5NmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTAgMjI1SDQwMCIgc3Ryb2tlPSIjMjQ0OTZlIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDI1MEg0MDAiIHN0cm9rZT0iIzI0NDk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNjAgMjEwVjkwTDE3MCAzNUwyODAgOTBWMjEwWiBNNjAgMTUwSDI4ME0xNTAgMjEwVjE2NUgxOTBWMjEwIE04NSAxMDVIMTMwVjEzMkg4NVogTTIxMCAxMDVIMjU1VjEzMkgyMTBaIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" alt="Illustration of a building blueprint">
+            <img
+              src="maverick-frame-7s8ab4twHcI-unsplash.jpg"
+              alt="Building planning and end-to-end execution">
             <div class="card-body">
               <h3>End-to-End Execution</h3>
               <ul class="ticks">
@@ -120,7 +362,7 @@
       </div>
     </section>
 
-    <!-- E. Availability (edit these to match real details) -->
+    <!-- E. Availability -->
     <section class="section" id="availability">
       <div class="container">
         <div class="section-head">
@@ -135,7 +377,7 @@
           </div>
           <div class="card pad">
             <h3>Service areas</h3>
-            <p>[Add the cities and regions you cover]</p>
+            <p>Bengaluru and surrounding regions</p>
           </div>
           <div class="card pad">
             <h3>Working hours</h3>
@@ -161,7 +403,7 @@
       </div>
     </section>
 
-    <!-- G. Testimonials (cards are generated by script.js) -->
+    <!-- G. Testimonials -->
     <section class="section section-alt" id="testimonials">
       <div class="container">
         <div class="section-head">
@@ -182,8 +424,49 @@
       </div>
     </section>
 
+    <!-- About Us (placed after Testimonials) -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About Us</p>
+          <h2>35 years of family legacy & civil craftsmanship</h2>
+          <p>
+            Started 35 years ago, our roots began with three brothers running operations together before relocating to Bengaluru and establishing <strong>JMJ Electricals and Constructions</strong>. Founder and owner <strong>Mr. Rayappa</strong> built the company's reputation, and today his son <strong>Mr. Rohan Rayappa</strong> leads all civil construction works.
+          </p>
+          <div class="about-metrics">
+            <div class="about-metric">
+              <strong>35+ Years</strong>
+              <span>Legacy of hands-on contracting and project delivery.</span>
+            </div>
+            <div class="about-metric">
+              <strong>Bengaluru Base</strong>
+              <span>Established by three brothers after moving to the city.</span>
+            </div>
+            <div class="about-metric">
+              <strong>Mr. Rayappa</strong>
+              <span>Founder and owner of JMJ Electricals and Constructions.</span>
+            </div>
+            <div class="about-metric">
+              <strong>Mr. Rohan Rayappa</strong>
+              <span>Leading civil construction works and site execution.</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-pillars">
+          <div class="card pad">
+            <h3>Heritage & Continuity</h3>
+            <p>What started as a joint venture among three brothers has grown into a structured civil contracting firm in Bengaluru.</p>
+          </div>
+          <div class="card pad">
+            <h3>Civil Leadership</h3>
+            <p>Under Mr. Rohan Rayappa, civil projects focus on structural milestones, BOQ clarity, and quality compliance from start to finish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container" style="max-width:760px">
         <div class="section-head"><h2>Frequently asked questions</h2></div>
         <details class="card pad"><summary><strong>What does JMJ do?</strong></summary><p>We handle end-to-end civil construction as one dedicated team.</p></details>
@@ -194,7 +477,7 @@
     </section>
 
     <!-- H. Quick Enquiry -->
-    <section class="section section-alt" id="enquiry">
+    <section class="section" id="enquiry">
       <div class="container two-col">
         <div>
           <p class="eyebrow">Start a conversation</p>
@@ -219,8 +502,8 @@
       </div>
     </section>
 
-    <!-- I. Contact (replace bracketed details) -->
-    <section class="section" id="contact">
+    <!-- I. Contact -->
+    <section class="section section-alt" id="contact">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Contact</p>
@@ -229,13 +512,15 @@
         <div class="two-col">
           <div>
             <ul class="contact-list">
-              <li><strong>Office</strong>[Your office address]</li>
+              <li><strong>Office</strong>[Your office address, Bengaluru]</li>
               <li><strong>Phone</strong>[Your phone number]</li>
               <li><strong>Email</strong>[Your email address]</li>
               <li><strong>Hours</strong>Mon – Sat, 9:00 AM – 6:00 PM</li>
             </ul>
-            <!-- Replace this image with a Google Maps <iframe> -->
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNlMmU4ZjAiLz48cGF0aCBkPSJNMCA3MEw2MDAgMTIwIE0wIDIzMEw2MDAgMTkwIE0xNTAgMEwyMTAgMzAwIE00MzAgMEwzNzAgMzAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0wIDE1MEg2MDAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSI0MCIgeT0iMTAwIiB3aWR0aD0iNzAiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjYmJmN2QwIi8+PHJlY3QgeD0iNDYwIiB5PSIyMTUiIHdpZHRoPSI5MCIgaGVpZ2h0PSI1NSIgcng9IjYiIGZpbGw9IiNiYmY3ZDAiLz48cGF0aCBkPSJNMzAwIDE2NWMtMTgtMjYtMzAtMzktMzAtNTdhMzAgMzAgMCAwIDEgNjAgMGMwIDE4LTEyIDMxLTMwIDU3eiIgZmlsbD0iIzBmMjk0MiIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjEwOCIgcj0iMTEiIGZpbGw9IiNmZmZmZmYiLz48dGV4dCB4PSIzMDAiIHk9IjI2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMGYyOTQyIj5NYXAgcGxhY2Vob2xkZXI8L3RleHQ+PC9zdmc+" alt="Map placeholder" class="map">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23e2e8f0'/%3E%3Cpath d='M0 70L600 120M0 230L600 190M150 0L210 300M430 0L370 300' stroke='%23ffffff' stroke-width='18' fill='none'/%3E%3Cpath d='M0 150H600' stroke='%23f59e0b' stroke-width='6' fill='none'/%3E%3Cpath d='M300 165c-18-26-30-39-30-57a30 30 0 0 1 60 0c0 18-12 31-30 57z' fill='%230f2942'/%3E%3Ccircle cx='300' cy='108' r='11' fill='%23ffffff'/%3E%3Ctext x='300' y='260' text-anchor='middle' font-family='Arial' font-size='18' fill='%230f2942'%3EBengaluru Map Placeholder%3C/text%3E%3C/svg%3E"
+              alt="Map placeholder"
+              class="map">
           </div>
           <form class="card pad enquiry-form" id="contact-form" novalidate>
             <label>Full Name<input type="text" name="name" autocomplete="name" required></label>
@@ -250,12 +535,68 @@
     </section>
   </main>
 
+  <!-- Project Details Intake Page View (after Build With Us popup) -->
+  <section class="project-intake-view" id="project-intake-page" aria-label="Project Details Submission">
+    <div class="container" style="max-width:780px">
+      <div class="intake-banner">
+        <div>
+          <strong>Build With Us — Step 2: Project Details</strong>
+          <div id="intake-lead-summary" style="font-size:0.9rem;color:#334155;"></div>
+        </div>
+        <button type="button" class="btn btn-outline" id="back-to-home-btn">← Back to Home</button>
+      </div>
+
+      <form class="card pad enquiry-form" id="project-details-form" novalidate>
+        <h3>Tell us about your construction project</h3>
+        <label>Project Title / Type
+          <input type="text" name="projectType" placeholder="e.g., G+1 Residential House, Commercial Block" required>
+        </label>
+        <label>Construction Location (Bengaluru / Site Address)
+          <input type="text" name="location" placeholder="Layout, ward, landmark, or plot number" required>
+        </label>
+        <label>Approximate Built-up Area (sq.ft)
+          <input type="number" name="areaSqft" min="1" placeholder="e.g., 1800" required>
+        </label>
+        <label>Cement Brand & Brick Preference
+          <input type="text" name="materials" placeholder="e.g., OPC 53 cement, 9x4x3 in bricks">
+        </label>
+        <label>Additional Project Notes
+          <textarea name="details" rows="5" placeholder="Share timeline expectations, soil/site notes, or blueprint details..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn-accent">Submit Project Requirements</button>
+        <div class="form-status" id="intake-form-status" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Build With Us Popup Modal -->
+  <div class="modal-backdrop" id="build-with-us-modal" role="dialog" aria-modal="true" aria-labelledby="build-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-build-modal" aria-label="Close popup">×</button>
+      <h3 id="build-modal-title">Build With Us</h3>
+      <p>Enter your basic contact details to continue to the project submission form.</p>
+      <form class="enquiry-form" id="build-lead-form" novalidate>
+        <label>Full Name
+          <input type="text" name="leadName" autocomplete="name" required>
+        </label>
+        <label>Contact Info (Phone)
+          <input type="tel" name="leadPhone" autocomplete="tel" required>
+        </label>
+        <label>Email ID
+          <input type="email" name="leadEmail" autocomplete="email" required>
+        </label>
+        <button type="submit" class="btn btn-accent">Continue to Project Form →</button>
+        <div class="form-status" id="build-lead-status" role="status"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- J. Footer -->
   <footer class="footer">
     <div class="container grid grid-4">
       <div>
         <span class="logo-slot"></span>
-        <h4>JMJ Constructions</h4>
+        <h4>JMJ Electricals and Constructions</h4>
         <p>Building structures that last.</p>
       </div>
       <div>
@@ -265,9 +606,10 @@
         <a href="#availability">Availability</a>
         <a href="#benefits">Why JMJ</a>
         <a href="#testimonials">Testimonials</a>
+        <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
         <a href="blueprint.html">Design Blueprint</a>
-        <a href="build.html">Build Project</a>
+        <a href="#top" id="footer-build-link">Build Project</a>
         <a href="login.html">Login</a>
       </div>
       <div>
@@ -278,18 +620,108 @@
       </div>
       <div>
         <h4>Follow Us</h4>
-        <!-- Replace # with your profile URLs -->
         <a href="#">LinkedIn</a>
         <a href="#">Instagram</a>
         <a href="#">Facebook</a>
         <a href="#">YouTube</a>
       </div>
     </div>
-    <p class="copyright">© <span id="year"></span> JMJ Constructions. All rights reserved.</p>
+    <p class="copyright">© <span id="year"></span> JMJ Electricals and Constructions. All rights reserved.</p>
   </footer>
 
   <a href="#enquiry" class="floating-chat">💬 <span></span></a>
 
   <script src="script.js"></script>
+  <script>
+    (function () {
+      const modal = document.getElementById('build-with-us-modal');
+      const openBtn = document.getElementById('open-build-modal');
+      const footerBuildLink = document.getElementById('footer-build-link');
+      const closeBtn = document.getElementById('close-build-modal');
+      const leadForm = document.getElementById('build-lead-form');
+      const leadStatus = document.getElementById('build-lead-status');
+
+      const mainLanding = document.getElementById('main-landing');
+      const intakeView = document.getElementById('project-intake-page');
+      const intakeSummary = document.getElementById('intake-lead-summary');
+      const backBtn = document.getElementById('back-to-home-btn');
+      const detailsForm = document.getElementById('project-details-form');
+      const intakeStatus = document.getElementById('intake-form-status');
+
+      let capturedLead = null;
+
+      function openModal(e) {
+        if (e) e.preventDefault();
+        leadStatus.textContent = '';
+        leadStatus.classList.remove('error');
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      openBtn?.addEventListener('click', openModal);
+      footerBuildLink?.addEventListener('click', openModal);
+      closeBtn?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      leadForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = leadForm.leadName.value.trim();
+        const phone = leadForm.leadPhone.value.trim();
+        const email = leadForm.leadEmail.value.trim();
+
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const phoneOk = phone.replace(/\D/g, '').length >= 10;
+
+        if (!name || !phoneOk || !emailOk) {
+          leadStatus.classList.add('error');
+          leadStatus.textContent = 'Please enter your name, a valid contact number, and a valid email ID.';
+          return;
+        }
+
+        capturedLead = { name, phone, email };
+        sessionStorage.setItem('jmj_build_lead', JSON.stringify(capturedLead));
+
+        closeModal();
+        mainLanding.style.display = 'none';
+        intakeView.classList.add('active');
+        intakeSummary.textContent = `${name} · ${phone} · ${email}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      backBtn?.addEventListener('click', () => {
+        intakeView.classList.remove('active');
+        mainLanding.style.display = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      detailsForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const projectType = detailsForm.projectType.value.trim();
+        const location = detailsForm.location.value.trim();
+        const areaSqft = detailsForm.areaSqft.value.trim();
+        const details = detailsForm.details.value.trim();
+
+        if (!projectType || !location || !areaSqft || !details) {
+          intakeStatus.classList.add('error');
+          intakeStatus.textContent = 'Please complete the project type, location, area, and details.';
+          return;
+        }
+
+        const lead = capturedLead || JSON.parse(sessionStorage.getItem('jmj_build_lead') || '{}');
+        intakeStatus.classList.remove('error');
+        intakeStatus.textContent = `Submitted for ${lead.name || 'Customer'} (${lead.email || ''}) — ${projectType} at ${location} (${areaSqft} sq.ft).`;
+        detailsForm.reset();
+      });
+    })();
+  </script>
 </body>
 </html>
