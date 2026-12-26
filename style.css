@@ -80,7 +80,7 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  filter: blur(4px);
+  filter: blur(2px);
   opacity: 0.35;
   transform: scale(1.04);
   pointer-events: none;
